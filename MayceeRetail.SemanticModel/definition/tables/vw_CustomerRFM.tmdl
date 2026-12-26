@@ -1,0 +1,114 @@
+table vw_CustomerRFM
+	lineageTag: c89bc25b-54bf-4313-b8f0-5281e161c338
+
+	column CustomerID
+		dataType: string
+		lineageTag: 205ceecd-1f6f-49df-b1d4-5d22f068b01e
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecencyDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 405220f4-391c-4887-819d-863d10179064
+		summarizeBy: sum
+		sourceColumn: RecencyDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: c4614eca-5549-4928-a575-35949e101aad
+		summarizeBy: sum
+		sourceColumn: Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monetary
+		dataType: double
+		lineageTag: 0cfd1d05-d8a8-4308-b436-1d0b6d20fe22
+		summarizeBy: sum
+		sourceColumn: Monetary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue12M
+		dataType: double
+		lineageTag: 23b6d2f3-13a4-4971-9009-51399a8950b9
+		summarizeBy: sum
+		sourceColumn: Revenue12M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 29787d3b-9c2a-45ca-a5ba-cde8384a0eb0
+		summarizeBy: sum
+		sourceColumn: RScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column FScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 293b2a1a-93cb-419d-8735-5d034d8f866b
+		summarizeBy: sum
+		sourceColumn: FScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column MScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 3108c9a2-32e1-4870-b350-612254461e98
+		summarizeBy: sum
+		sourceColumn: MScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column FMScore
+		dataType: double
+		formatString: 0
+		lineageTag: b6ceeb3b-124c-4baf-b6da-bd4d6e0ad772
+		summarizeBy: sum
+		sourceColumn: FMScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Segment
+		dataType: string
+		lineageTag: a2179893-60fd-407e-9525-64ad7b0cab20
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer =
+			
+			LOOKUPVALUE(customers[first_name], customers[customer_id], vw_CustomerRFM[CustomerID])
+			    & " " &
+			LOOKUPVALUE(customers[last_name], customers[customer_id], vw_CustomerRFM[CustomerID])
+		lineageTag: e5bc0624-94fc-489f-b34e-2ec6dfb280d2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_CustomerRFM = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_vw_CustomerRFM = Source{[Schema="dbo",Item="vw_CustomerRFM"]}[Data]
+				in
+				    dbo_vw_CustomerRFM
+

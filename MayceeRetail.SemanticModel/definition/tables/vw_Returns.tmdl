@@ -1,0 +1,217 @@
+table vw_Returns
+	lineageTag: c81ecacc-dbfa-4216-a7a9-3e70fc03d5ad
+
+	column ReturnID
+		dataType: string
+		lineageTag: 0a0d43d8-2548-4685-8fc0-bdbab3658c58
+		summarizeBy: none
+		sourceColumn: ReturnID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: 411b91a2-7fd3-4a34-80f9-5cf265c747c0
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionID
+		dataType: string
+		lineageTag: 8cb5be51-abf5-45fc-bbac-0968de3f2ca7
+		summarizeBy: none
+		sourceColumn: TransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDateKey
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7d252bbf-674d-45d3-9f65-73e5879966ed
+		summarizeBy: none
+		sourceColumn: ReturnDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a476966d-2f60-4496-a106-9f6e4d870470
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		variation Variation
+			isDefault
+			relationship: f07fb0b5-1bc5-4dda-8f0c-b6822afdd821
+			defaultHierarchy: LocalDateTable_0b914b86-ce52-4a9c-9d2d-5eb6e41f935c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PartitionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d1d0acee-df6f-4ab4-b82c-6b386382f0d5
+		summarizeBy: none
+		sourceColumn: PartitionDate
+
+		variation Variation
+			isDefault
+			relationship: e1bf3309-fb0c-440c-825e-cbeacf8d76e7
+			defaultHierarchy: LocalDateTable_e6a8308d-b4f9-4437-8070-eacd489b0b60.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnReason
+		dataType: string
+		lineageTag: 4ec1858c-f7e1-402c-be2d-02115f7962f1
+		summarizeBy: none
+		sourceColumn: ReturnReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnedQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: eff6e2f2-9bc6-48af-8595-37b44e0727cd
+		summarizeBy: sum
+		sourceColumn: ReturnedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundAmount
+		dataType: double
+		lineageTag: b54c4cef-cc37-47e9-95f2-8064cb972eb5
+		summarizeBy: sum
+		sourceColumn: RefundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SoldQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0697ca60-cdf5-4a87-9664-d585a49473d7
+		summarizeBy: sum
+		sourceColumn: SoldQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalReturnedQuantityForItem
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f2d1296-44f7-401c-b79d-9ac777b85b58
+		summarizeBy: sum
+		sourceColumn: TotalReturnedQuantityForItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOverReturnedItem
+		dataType: int64
+		formatString: 0
+		lineageTag: a4cffe00-5fb7-46b9-97e8-b77acbdb01a3
+		summarizeBy: sum
+		sourceColumn: IsOverReturnedItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExcessReturnedQuantityForItem
+		dataType: int64
+		formatString: 0
+		lineageTag: 4150745b-31a0-451e-972a-6f3c37944412
+		summarizeBy: sum
+		sourceColumn: ExcessReturnedQuantityForItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: 24a1a3f3-b479-43cd-82b0-e6effe3a13ef
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: f982ddb7-df7d-4995-b07c-4d778d988865
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: f5c80c57-c007-45de-b5c8-e534d3710cf7
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: string
+		lineageTag: 80caaa4b-8c39-4ecc-b1d6-293a32233de7
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: 77801d49-b821-42bb-acdd-1542f1e18c32
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 8b6d31bc-4feb-436b-858f-b6078832b013
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsGuest
+		dataType: int64
+		formatString: 0
+		lineageTag: 97b73ff2-709d-4529-a1be-c7e8a4b03ae6
+		summarizeBy: sum
+		sourceColumn: IsGuest
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: string
+		lineageTag: 6c9dc14d-0db9-4237-9161-3cc96361f782
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		lineageTag: 59714067-dc2c-4ed4-9210-e89e4b3b6f5e
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_Returns = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_vw_Returns = Source{[Schema="dbo",Item="vw_Returns"]}[Data]
+				in
+				    dbo_vw_Returns
+
+	annotation PBI_ResultType = Table
+

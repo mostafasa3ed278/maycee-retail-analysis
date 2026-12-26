@@ -1,0 +1,48 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["vw_Sales","vw_Returns","vw_Date","products","categories","customers","brands","promotions","stores","vw_CustomerRFM","_Measures-Overview","vw_Cohort","vw_CategoryPairs"]
+
+ref table vw_Sales
+ref table DateTableTemplate_b2c5b4d8-f64e-4f7e-b1f9-b121d5bc78af
+ref table LocalDateTable_4fdd3284-3f3f-4d4f-a2b6-103ad597e490
+ref table LocalDateTable_a36ea37e-7f2a-4a07-9f4f-99974173daf1
+ref table vw_Returns
+ref table LocalDateTable_0b914b86-ce52-4a9c-9d2d-5eb6e41f935c
+ref table LocalDateTable_e6a8308d-b4f9-4437-8070-eacd489b0b60
+ref table vw_Date
+ref table products
+ref table LocalDateTable_772e68e7-594b-4efb-8442-d9abbbee1708
+ref table categories
+ref table customers
+ref table LocalDateTable_6108036a-5d88-4621-86fb-8f549889349d
+ref table brands
+ref table promotions
+ref table LocalDateTable_4e25c017-1bd0-4bda-9139-3e0a1f53820f
+ref table LocalDateTable_7bc5787a-fb30-4289-8b3b-c6168c7e4711
+ref table stores
+ref table LocalDateTable_59ffabac-1bba-46ce-bebc-029a33a64e4e
+ref table vw_CustomerRFM
+ref table _Measures-Overview
+ref table '_Measures-Sales&Profit Drivers'
+ref table Bridge
+ref table vw_Cohort
+ref table LocalDateTable_1d3d43f7-de94-4e14-9e5d-2c0ee36171eb
+ref table _Measures-Customers
+ref table vw_CategoryPairs
+ref table _Measure-Products&Stores
+ref table Actions
+ref table _Measure-Action
+
+ref cultureInfo en-US
+

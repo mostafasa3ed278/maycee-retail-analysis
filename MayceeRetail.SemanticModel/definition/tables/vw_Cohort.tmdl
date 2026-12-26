@@ -1,0 +1,54 @@
+table vw_Cohort
+	lineageTag: 3584652e-5bfb-442e-8bb6-5bb47b4fae24
+
+	column CustomerID
+		dataType: string
+		lineageTag: dc19848e-a996-400a-82b7-ded927bd5772
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CohortYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 3097b82b-ad0c-4188-863b-061764a018c9
+		summarizeBy: sum
+		sourceColumn: CohortYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CohortMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9161af94-78e3-42ae-a49e-cf8ab5031fab
+		summarizeBy: none
+		sourceColumn: CohortMonth
+
+		variation Variation
+			isDefault
+			relationship: d58733c5-d3c1-4cf1-b7d3-86571796e02c
+			defaultHierarchy: LocalDateTable_1d3d43f7-de94-4e14-9e5d-2c0ee36171eb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 19d59866-ede6-454b-998f-8e6d1d090f5b
+		summarizeBy: sum
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_Cohort = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_vw_Cohort = Source{[Schema="dbo",Item="vw_Cohort"]}[Data]
+				in
+				    dbo_vw_Cohort
+

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "cf2363a3d031e7abe362",
+  "position": {
+    "x": 224,
+    "y": 312,
+    "z": 17005,
+    "height": 528,
+    "width": 1672,
+    "tabOrder": 17005
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actions"
+                    }
+                  },
+                  "Property": "No"
+                }
+              },
+              "queryRef": "Sum(Actions.No)",
+              "nativeQueryRef": "No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actions"
+                    }
+                  },
+                  "Property": "Finding"
+                }
+              },
+              "queryRef": "Actions.Finding",
+              "nativeQueryRef": "Finding"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actions"
+                    }
+                  },
+                  "Property": "Action"
+                }
+              },
+              "queryRef": "Actions.Action",
+              "nativeQueryRef": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actions"
+                    }
+                  },
+                  "Property": "Owner"
+                }
+              },
+              "queryRef": "Actions.Owner",
+              "nativeQueryRef": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actions"
+                    }
+                  },
+                  "Property": "KPI"
+                }
+              },
+              "queryRef": "Actions.KPI",
+              "nativeQueryRef": "KPI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actions"
+                    }
+                  },
+                  "Property": "Baseline"
+                }
+              },
+              "queryRef": "Actions.Baseline",
+              "nativeQueryRef": "Baseline"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Actions"
+                  }
+                },
+                "Property": "No"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bd4140fd526362a079e4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actions"
+              }
+            },
+            "Property": "Baseline"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4744792e53c9cbe25912",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actions"
+              }
+            },
+            "Property": "No"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e5e6e65e58b256190a04",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actions"
+              }
+            },
+            "Property": "KPI"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "718000d1600ae0d01030",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actions"
+              }
+            },
+            "Property": "Finding"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d09a897103451ca8c504",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actions"
+              }
+            },
+            "Property": "Action"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bfa0e52141bd9058ad29",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actions"
+              }
+            },
+            "Property": "Owner"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

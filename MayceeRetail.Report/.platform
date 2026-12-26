@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MayceeRetail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "353c8c79-46e1-4fec-93ba-8b1cfc2f5833"
+  }
+}

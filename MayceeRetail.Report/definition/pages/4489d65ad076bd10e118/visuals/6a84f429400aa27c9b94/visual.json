@@ -1,0 +1,253 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6a84f429400aa27c9b94",
+  "position": {
+    "x": 1296,
+    "y": 312,
+    "z": 13002,
+    "height": 360,
+    "width": 600,
+    "tabOrder": 13002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stores"
+                    }
+                  },
+                  "Property": "Store"
+                }
+              },
+              "queryRef": "stores.Store",
+              "nativeQueryRef": "Store"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stores"
+                    }
+                  },
+                  "Property": "Store Group"
+                }
+              },
+              "queryRef": "stores.Store Group",
+              "nativeQueryRef": "Group",
+              "displayName": "Group"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measure-Products&Stores"
+                    }
+                  },
+                  "Property": "Sales 2017"
+                }
+              },
+              "queryRef": "_Measure-Products&Stores.Sales 2017",
+              "nativeQueryRef": "2017",
+              "displayName": "2017"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measure-Products&Stores"
+                    }
+                  },
+                  "Property": "Sales 2019"
+                }
+              },
+              "queryRef": "_Measure-Products&Stores.Sales 2019",
+              "nativeQueryRef": "2019",
+              "displayName": "2019"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures-Overview"
+                    }
+                  },
+                  "Property": "Sales Change 17-19"
+                }
+              },
+              "queryRef": "_Measures-Overview.Sales Change 17-19",
+              "nativeQueryRef": "Sales Change ",
+              "displayName": "Sales Change "
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures-Overview"
+                  }
+                },
+                "Property": "Sales Change 17-19"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "124.16458684927952D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "stores.Store"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "97.42631651395403D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "stores.Store Group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "103.46843568138034D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measure-Products&Stores.Sales 2017"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3bcd8805b30ba57ca000",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "stores"
+              }
+            },
+            "Property": "Store"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "eb6f734ced704000112a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "stores"
+              }
+            },
+            "Property": "Store Group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0536817aca5e812bc904",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measure-Products&Stores"
+              }
+            },
+            "Property": "Sales 2017"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6ec01b8ae84e064e6803",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measure-Products&Stores"
+              }
+            },
+            "Property": "Sales 2019"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8eb0fe7acd0acb92dc55",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures-Overview"
+              }
+            },
+            "Property": "Sales Change 17-19"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

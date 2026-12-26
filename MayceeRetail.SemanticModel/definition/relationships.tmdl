@@ -1,0 +1,98 @@
+relationship f5537353-6e3d-47c2-8fa1-c17aceb115b3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Sales.TransactionDateTime
+	toColumn: LocalDateTable_4fdd3284-3f3f-4d4f-a2b6-103ad597e490.Date
+
+relationship f401f778-0d93-43a1-bd79-ba0627975206
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Sales.PartitionDate
+	toColumn: LocalDateTable_a36ea37e-7f2a-4a07-9f4f-99974173daf1.Date
+
+relationship f07fb0b5-1bc5-4dda-8f0c-b6822afdd821
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Returns.ReturnDate
+	toColumn: LocalDateTable_0b914b86-ce52-4a9c-9d2d-5eb6e41f935c.Date
+
+relationship e1bf3309-fb0c-440c-825e-cbeacf8d76e7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Returns.PartitionDate
+	toColumn: LocalDateTable_e6a8308d-b4f9-4437-8070-eacd489b0b60.Date
+
+relationship 3605b8cc-4871-45e9-9475-e2b9a2707d7a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: products.launched_at
+	toColumn: LocalDateTable_772e68e7-594b-4efb-8442-d9abbbee1708.Date
+
+relationship e2da867d-c441-41bb-9ad7-84fda4e91d23
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customers.created_at
+	toColumn: LocalDateTable_6108036a-5d88-4621-86fb-8f549889349d.Date
+
+relationship ab985c6c-a325-4d6c-bde7-2d847e44d4b8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: promotions.start_date
+	toColumn: LocalDateTable_4e25c017-1bd0-4bda-9139-3e0a1f53820f.Date
+
+relationship 1ba17468-f67b-434b-9d46-6a73fd3ddf04
+	joinOnDateBehavior: datePartOnly
+	fromColumn: promotions.end_date
+	toColumn: LocalDateTable_7bc5787a-fb30-4289-8b3b-c6168c7e4711.Date
+
+relationship 1002ba64-fbbb-4bf8-89a6-03e7b53f6a78
+	joinOnDateBehavior: datePartOnly
+	fromColumn: stores.opened_at
+	toColumn: LocalDateTable_59ffabac-1bba-46ce-bebc-029a33a64e4e.Date
+
+relationship a086b5d3-4f3d-4acc-b765-2daefa25277f
+	fromColumn: products.brand_id
+	toColumn: brands.brand_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship ec678233-5938-4fbf-82f9-5e9dc43edc09
+	fromColumn: products.category_id
+	toColumn: categories.category_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1a193442-572b-20a1-9ab5-1de5971a6e90
+	fromColumn: vw_Returns.ReturnDateKey
+	toColumn: vw_Date.DateKey
+
+relationship 02efe657-c1eb-0174-5dab-dbc30d75f8f1
+	fromColumn: vw_Sales.DateKey
+	toColumn: vw_Date.DateKey
+
+relationship 522fa555-21b9-9155-9d79-e17d8f73aedc
+	fromColumn: vw_Returns.ProductID
+	toColumn: products.product_id
+
+relationship 47e6c171-872e-0208-6a36-214f0172f78a
+	fromColumn: vw_Sales.ProductID
+	toColumn: products.product_id
+
+relationship d3b02afb-7845-9016-df94-5e6eebf7a105
+	fromColumn: vw_Sales.StoreID
+	toColumn: stores.store_id
+
+relationship 8c682e30-b1de-0b80-7fa2-4123b0e9a772
+	fromColumn: vw_Returns.StoreID
+	toColumn: stores.store_id
+
+relationship a7911a90-34c8-963c-8039-7df28a82b9ab
+	fromColumn: vw_Sales.CustomerID
+	toColumn: customers.customer_id
+
+relationship ae04e017-1692-dedb-2ecb-1fae07d06b3e
+	fromColumn: vw_Returns.CustomerID
+	toColumn: customers.customer_id
+
+relationship ac095736-28f7-14f5-56ab-398fefafb6e0
+	fromColumn: vw_Sales.PromotionID
+	toColumn: promotions.promotion_id
+
+relationship d58733c5-d3c1-4cf1-b7d3-86571796e02c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Cohort.CohortMonth
+	toColumn: LocalDateTable_1d3d43f7-de94-4e14-9e5d-2c0ee36171eb.Date
+

@@ -1,0 +1,124 @@
+table customers
+	lineageTag: 20360090-ee6f-4384-8748-012b6bbb4c67
+
+	column customer_id
+		dataType: string
+		lineageTag: db389a6f-2d71-435c-b676-7b520d754bfd
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 531d5654-aa16-4b7b-aa3a-928eaf7eaedf
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 69042274-aa1d-4c75-ae89-2889e4825dc4
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: deed5153-422f-4258-8a60-2545c0763530
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 9d3309d2-03a7-47fd-8c7f-cc39c1899cc0
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: 3c41f94c-8492-44ba-91e7-d6dfbdaf9ffd
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 3905979a-c026-4c80-a634-ba27781424c7
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b335e73c-2644-4054-a949-33ce43c62ede
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_tier
+		dataType: string
+		lineageTag: e3e1b38d-f0e7-4240-8594-4600db8c3277
+		summarizeBy: none
+		sourceColumn: loyalty_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: ec3507c7-cabf-43f8-af1b-4c3fffd85a88
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_level
+		dataType: string
+		lineageTag: 37aaf64f-5abf-4841-943a-5436487af559
+		summarizeBy: none
+		sourceColumn: income_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: 1c1b7c41-b33f-4c84-8d8b-2345837d950f
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1d966ea0-7ec0-410a-a111-865ae2bddbec
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: e2da867d-c441-41bb-9ad7-84fda4e91d23
+			defaultHierarchy: LocalDateTable_6108036a-5d88-4621-86fb-8f549889349d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_customers = Source{[Schema="dbo",Item="customers"]}[Data]
+				in
+				    dbo_customers
+
+	annotation PBI_ResultType = Table
+

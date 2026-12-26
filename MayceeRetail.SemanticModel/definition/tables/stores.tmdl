@@ -1,0 +1,101 @@
+table stores
+	lineageTag: a4b48044-fe6c-4ae5-ba2e-d9741be40de0
+
+	column store_id
+		dataType: string
+		lineageTag: 5beb5ce9-b777-4e12-bafb-269ecb986431
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 49c8aa0c-5a52-423d-a442-d68e4e6c6593
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: 50626336-569c-47f2-a406-b5c19d63549b
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: d064d92c-6b7a-4722-a081-39522e2fb315
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 46701053-d0be-4be4-b6d3-901ed368c676
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column district_id
+		dataType: string
+		lineageTag: cc717688-6118-4a02-bd70-aa87fbd5ca55
+		summarizeBy: none
+		sourceColumn: district_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 27bf8402-aff4-44d6-94fb-5ec22a78e99e
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fceb00e1-f319-427d-a0c7-f0b67c3a2702
+		summarizeBy: none
+		sourceColumn: opened_at
+
+		variation Variation
+			isDefault
+			relationship: 1002ba64-fbbb-4bf8-89a6-03e7b53f6a78
+			defaultHierarchy: LocalDateTable_59ffabac-1bba-46ce-bebc-029a33a64e4e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store Group' = IF(stores[opened_at] <= DATE(2017,1,1), "Existing", "New")
+		lineageTag: 36a6f7e9-e2fa-4600-9dd1-430173e32b69
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store = ```
+			SUBSTITUTE(stores[name], "Maycee ", "")
+			
+			```
+		lineageTag: ca78b0dd-1c1f-4fd9-8679-9b10921ec6ca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stores = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_stores = Source{[Schema="dbo",Item="stores"]}[Data]
+				in
+				    dbo_stores
+
+	annotation PBI_ResultType = Table
+

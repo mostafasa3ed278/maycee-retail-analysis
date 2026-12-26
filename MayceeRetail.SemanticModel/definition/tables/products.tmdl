@@ -1,0 +1,122 @@
+table products
+	lineageTag: 7503ffb3-e9bf-44fb-9295-7b2ef1def649
+
+	column product_id
+		dataType: string
+		lineageTag: 56ab1e4e-3c03-4c1d-880c-7ed486f7283d
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: ad512be4-3ebc-42c0-88fb-d37acd0ca914
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 845f29de-2baa-4c21-aca0-7525c096d928
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		lineageTag: e85d15a5-7ac7-4f1c-8cb5-0bfeeba216d7
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_id
+		dataType: string
+		lineageTag: 1dd3df81-1f56-443a-8ae4-4819fbbd0e95
+		summarizeBy: none
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: 0e55d39d-5d57-4ead-9c08-de929d4b0fc9
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: d98a8c2b-9e3c-4e6a-a920-b2e036f9273a
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column size
+		dataType: string
+		lineageTag: 7f7a2dd7-0c1e-4738-a534-bc563e5a1ee6
+		summarizeBy: none
+		sourceColumn: size
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: d14b89ed-02f7-4501-982a-e7b2d3702e00
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_unit_price
+		dataType: double
+		lineageTag: eb2932b7-f5fd-4e9a-908c-dda0af0bfe9a
+		summarizeBy: sum
+		sourceColumn: cost_unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column launched_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5d47db29-1125-4864-a113-eb0c0638a72b
+		summarizeBy: none
+		sourceColumn: launched_at
+
+		variation Variation
+			isDefault
+			relationship: 3605b8cc-4871-45e9-9475-e2b9a2707d7a
+			defaultHierarchy: LocalDateTable_772e68e7-594b-4efb-8442-d9abbbee1708.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column description
+		dataType: string
+		lineageTag: 3e5aabd5-49ad-4dd9-80c4-88cd332d2309
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_products = Source{[Schema="dbo",Item="products"]}[Data]
+				in
+				    dbo_products
+
+	annotation PBI_ResultType = Table
+

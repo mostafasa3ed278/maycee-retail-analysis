@@ -1,0 +1,38 @@
+table brands
+	lineageTag: 2d216148-5f23-43ab-8821-f3ced9fda8e2
+
+	column brand_id
+		dataType: string
+		lineageTag: e67ad0bf-c7cc-4cc7-8145-e123cf26d836
+		summarizeBy: none
+		sourceColumn: brand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 16390374-db64-46a0-b608-8d0cc770d9d5
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_origin
+		dataType: string
+		lineageTag: 36a06a48-7f4d-4663-9369-18ea24e751c1
+		summarizeBy: none
+		sourceColumn: country_of_origin
+
+		annotation SummarizationSetBy = Automatic
+
+	partition brands = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_brands = Source{[Schema="dbo",Item="brands"]}[Data]
+				in
+				    dbo_brands
+
+	annotation PBI_ResultType = Table
+

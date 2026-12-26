@@ -1,0 +1,85 @@
+table '_Measures-Sales&Profit Drivers'
+	lineageTag: d7ea65a6-0c32-4e89-846c-033d37c9a491
+
+	measure Discount = ```
+			SUM(vw_Sales[DiscountAmount])
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a7b1ccc2-d219-4d43-a9d5-9d62b363a245
+
+	measure Units = ```
+			SUM(vw_Sales[Quantity])
+			
+			```
+		formatString: 0
+		lineageTag: de6c0ac9-f02c-4466-bf00-9efa4d1cfae8
+
+	measure 'Discount %' = ```
+			DIVIDE([Discount], [Sales] + [Discount])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b6b700ee-4423-4306-93ce-fb997f5cbe82
+
+	measure 'Avg Unit Price' = ```
+			DIVIDE([Sales], [Units])
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f3542158-8e9e-4ee7-956a-717efc5ca6e3
+
+	measure 'Discount per Unit' = ```
+			DIVIDE([Discount], [Units])
+			
+			```
+		lineageTag: 993bbf68-49a7-4e49-870e-0429376c8f71
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units per Order' = ```
+			DIVIDE([Units], [Orders])
+			
+			```
+		lineageTag: ab16fe31-f3fd-4ff8-831d-d8d94b649ec0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Refund %' = DIVIDE([Refunds], [Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5a2f975f-0f5d-419c-a7f0-41068737849e
+
+	measure 'Bridge Value' =
+			
+			VAR S17 = CALCULATE([Sales], vw_Date[CalendarYear] = 2017)
+			VAR S19 = CALCULATE([Sales], vw_Date[CalendarYear] = 2019)
+			VAR O17 = CALCULATE([Orders], vw_Date[CalendarYear] = 2017)
+			VAR O19 = CALCULATE([Orders], vw_Date[CalendarYear] = 2019)
+			VAR U17 = CALCULATE([Units], vw_Date[CalendarYear] = 2017)
+			VAR U19 = CALCULATE([Units], vw_Date[CalendarYear] = 2019)
+			VAR OrdersEffect = (O19 - O17) * DIVIDE(S17, O17)
+			VAR BasketEffect = O19 * (DIVIDE(U19, O19) - DIVIDE(U17, O17)) * DIVIDE(S17, U17)
+			RETURN
+			    SWITCH(SELECTEDVALUE(Bridge[Step]),
+			        "Orders", OrdersEffect,
+			        "Basket Size", BasketEffect,
+			        "Unit Price", S19 - S17 - OrdersEffect - BasketEffect)
+		formatString: 0.000
+		lineageTag: e750d3c6-6972-4970-9253-cb1103ae32c9
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 8e52fed2-b6d2-43dc-b8e2-b0111ac7c6d9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Measures-Sales&Profit Drivers' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = e14a876544084a1f92a76b8f54932f82
+

@@ -1,0 +1,69 @@
+table Actions
+	lineageTag: 47c78480-9ced-42f8-936c-806815c49445
+
+	column No
+		formatString: 0
+		lineageTag: 41efbe20-24c5-4a95-8869-0434b9838ca8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finding
+		lineageTag: 22198dca-0767-4b1b-90ff-5430f8189b53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Finding]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		lineageTag: d14b58c7-8424-475b-ab9e-1c2bdf25d9d5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Action]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		lineageTag: 1bcaa5e6-3301-4608-a058-4459b0aa0538
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Owner]
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI
+		lineageTag: c8c09cfd-ba80-4ebf-812b-5cde03e04955
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [KPI]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		lineageTag: e7395305-44b5-4c4d-88a2-d7081db90d78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Baseline]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Actions = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "No", INTEGER, "Finding", STRING, "Action", STRING,
+				    "Owner", STRING, "KPI", STRING, "Baseline", STRING,
+				    {
+				        {1, "Existing stores fell $2.97M", "Review traffic and availability in existing stores", "Store Operations", "Same-store sales", "-$2.97M (2017-2019)"},
+				        {2, "Discount rate rose sharply", "Test discount limits on a sample of promotions", "Finance & Merchandising", "Discount %, Margin %", "8.57% discount (2019)"},
+				        {3, "A quarter of customers are at risk", "Test a win-back offer against a holdout group", "CRM", "Repeat purchase rate", "790 customers, $10.43M in 12M"},
+				        {4, "Fremantle lost orders", "Check local demand and product availability", "Store Manager", "Orders, sales", "-$1.08M (2017-2019)"},
+				        {5, "134 products make 80% of sales", "Protect stock of class A products", "Category Managers", "Availability, sales", "79.89% of sales"}
+				    })
+
+	annotation PBI_Id = c910fa0752724d69b1261bea7e9d2b5a
+

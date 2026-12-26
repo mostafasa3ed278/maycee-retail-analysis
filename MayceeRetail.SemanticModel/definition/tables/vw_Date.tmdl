@@ -1,0 +1,144 @@
+table vw_Date
+	lineageTag: d25667a8-974b-4f3b-a293-171573fb8fbf
+	dataCategory: Time
+
+	column DateKey
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 3f275dcc-2349-4869-90d0-fb9ddc620103
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FullDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 341eb28c-42b0-4275-8378-a75cd62e4467
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayName
+		dataType: string
+		lineageTag: df2a0258-d322-4c29-92bf-66f4d581a38d
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: fb478008-8aeb-438b-85d1-795dad5a4ab9
+		summarizeBy: sum
+		sourceColumn: WeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 4663ba8a-b14f-4c52-93de-553ca91a0b57
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 6a128627-140d-481d-9327-ea9ee2299d64
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: a6af7dec-4133-43ac-9578-3f78941f6af1
+		summarizeBy: sum
+		sourceColumn: QuarterNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: e19b8a65-c617-4b4a-a439-a4d2e202edd3
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 90c9065e-bfac-466d-b478-eb40178276d7
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fb779eec-4bcb-4804-be7d-f9108896fa27
+		summarizeBy: sum
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHoliday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 09d95052-7cc7-44da-8a84-fce1e3d73de3
+		summarizeBy: none
+		sourceColumn: IsHoliday
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: bf82f28a-a9d5-4972-be27-f42f66e66434
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventTag
+		dataType: string
+		lineageTag: 9081272d-57d3-4009-8a05-29d5e60ceab9
+		summarizeBy: none
+		sourceColumn: EventTag
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 6e536a69-7a8c-4021-a856-101abc75232d
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_vw_Date = Source{[Schema="dbo",Item="vw_Date"]}[Data]
+				in
+				    dbo_vw_Date
+
+	annotation PBI_ResultType = Table
+

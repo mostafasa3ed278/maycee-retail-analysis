@@ -1,0 +1,47 @@
+table vw_CategoryPairs
+	lineageTag: 750d42a0-421e-4238-bdd2-0e45ba922289
+
+	column CategoryA
+		dataType: string
+		lineageTag: ffdc4133-ed53-49a0-bbd9-c782d5e3f33f
+		summarizeBy: none
+		sourceColumn: CategoryA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryB
+		dataType: string
+		lineageTag: d7eee93e-8b89-463f-8495-5fbd2352be6a
+		summarizeBy: none
+		sourceColumn: CategoryB
+
+		annotation SummarizationSetBy = Automatic
+
+	column PairCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 555cee45-1e3b-4e14-a4cc-7e3754a13a49
+		summarizeBy: sum
+		sourceColumn: PairCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lift
+		dataType: double
+		lineageTag: 10363dcc-5557-4bb5-9d06-e5666eebb6b6
+		summarizeBy: sum
+		sourceColumn: Lift
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_CategoryPairs = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_vw_CategoryPairs = Source{[Schema="dbo",Item="vw_CategoryPairs"]}[Data]
+				in
+				    dbo_vw_CategoryPairs
+

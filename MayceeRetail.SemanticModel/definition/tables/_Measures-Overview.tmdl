@@ -1,0 +1,157 @@
+table _Measures-Overview
+	lineageTag: dcff911f-61fa-4f1e-85ce-6f0fb040b23c
+
+	measure Sales = ```
+			SUM(vw_Sales[SalesAmount])
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 873112e5-4155-4ded-8d9f-a59a04a0cfae
+
+	measure Refunds = ```
+			SUM(vw_Returns[RefundAmount])
+			
+			```
+		lineageTag: 95f6299e-377f-4df9-a944-6e8d3ce94e12
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Revenue' = ```
+			[Sales] - [Refunds]
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8cb83d8b-cbde-4ffb-b111-6eccc129e3b7
+
+	measure 'Gross Profit' = ```
+			SUM(vw_Sales[GrossProfitBeforeReturnsAmount]) - [Refunds]
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6bb974b3-8338-4551-b942-f1159372a1d0
+
+	measure 'Margin %' = ```
+			DIVIDE([Gross Profit], [Net Revenue])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2caa3ed5-80ce-4cde-b66d-16514e7b6afd
+
+	measure Orders = ```
+			DISTINCTCOUNT(vw_Sales[TransactionID])
+			
+			```
+		formatString: 0
+		lineageTag: 9f3b73c7-691e-4d1e-b9a7-fb86bde05c66
+
+	measure AOV = ```
+			DIVIDE([Sales], [Orders])
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6c008485-9491-4ad6-a79d-272d9a4fbf41
+
+	measure 'Net Revenue YoY %' = ```
+			
+			VAR PY = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(vw_Date[DateKey]))
+			RETURN IF(HASONEVALUE(vw_Date[CalendarYear]), DIVIDE([Net Revenue] - PY, PY))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 95224737-6817-4860-a26a-a584c5feec7f
+
+	measure 'Gross Profit YoY %' = ```
+			
+			VAR PY = CALCULATE([Gross Profit], SAMEPERIODLASTYEAR(vw_Date[DateKey]))
+			RETURN IF(HASONEVALUE(vw_Date[CalendarYear]), DIVIDE([Gross Profit] - PY, PY))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 80a83666-8145-438d-bd7a-63cb4acc203c
+
+	measure 'Margin Change' = ```
+			
+			VAR PY = CALCULATE([Margin %], SAMEPERIODLASTYEAR(vw_Date[DateKey]))
+			RETURN IF(HASONEVALUE(vw_Date[CalendarYear]) && NOT ISBLANK(PY), [Margin %] - PY)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4d203a4b-6b28-44e8-a744-01b0121684fb
+
+	measure 'Orders YoY %' = ```
+			
+			VAR PY = CALCULATE([Orders], SAMEPERIODLASTYEAR(vw_Date[DateKey]))
+			RETURN IF(HASONEVALUE(vw_Date[CalendarYear]), DIVIDE([Orders] - PY, PY))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 58931fe8-c836-4c28-9079-8fb4af98333d
+
+	measure 'AOV YoY %' =
+			
+			VAR PY = CALCULATE([AOV], SAMEPERIODLASTYEAR(vw_Date[DateKey]))
+			RETURN IF(HASONEVALUE(vw_Date[CalendarYear]), DIVIDE([AOV] - PY, PY))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7ad04fb8-51b5-48b7-8602-c0145cd99594
+
+	measure 'Sales Change 17-19' =
+			
+			CALCULATE([Sales], vw_Date[CalendarYear] = 2019)
+			    - CALCULATE([Sales], vw_Date[CalendarYear] = 2017)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: dc5b3181-5f44-45a9-ad94-87c20d4d8695
+
+	measure 'Change Color' = IF([Sales Change 17-19] < 0, "#E38B8B", "#3FA98A")
+		lineageTag: 8dc02810-43e4-4a15-beb8-1a249a5d1da3
+
+	measure 'Color Net Revenue' = ```
+			IF([Net Revenue YoY %] < 0, "#E38B8B", "#3FA98A")
+			
+			```
+		lineageTag: d8c8fbfd-7666-4c73-97cc-27d0ce4e97f6
+
+	measure 'Color Gross Profit' = ```
+			IF([Gross Profit YoY %] < 0, "#E38B8B", "#3FA98A")
+			
+			```
+		lineageTag: 4485a72d-7843-4302-8c56-3ef049568a09
+
+	measure 'Color Margin' = ```
+			IF([Margin Change] < 0, "#E38B8B", "#3FA98A")
+			
+			```
+		lineageTag: c0eafc73-6d54-41a6-bb42-635277939c74
+
+	measure 'Color Orders' = ```
+			IF([Orders YoY %] < 0, "#E38B8B", "#3FA98A")
+			
+			```
+		lineageTag: 262de95e-7712-460c-bc31-41b4660a0f35
+
+	measure 'Color AOV' = IF([AOV YoY %] < 0, "#E38B8B", "#3FA98A")
+		lineageTag: 95ed7537-d562-4f16-b106-1bc035fa6534
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 8b917d59-ad5e-4d64-8c59-bd4d6f089ee2
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures-Overview = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

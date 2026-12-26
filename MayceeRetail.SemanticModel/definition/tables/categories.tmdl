@@ -1,0 +1,38 @@
+table categories
+	lineageTag: 354f8d61-d285-4614-822e-13a398418e10
+
+	column category_id
+		dataType: string
+		lineageTag: b162c18d-f75e-4081-bae0-76738f1d3769
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: d3dd2a9d-bd78-4c07-9342-3f8e31f145dc
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_category_id
+		dataType: string
+		lineageTag: 9bc1a112-a51a-4aee-b2c0-1ea9ff262fa5
+		summarizeBy: none
+		sourceColumn: parent_category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition categories = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_categories = Source{[Schema="dbo",Item="categories"]}[Data]
+				in
+				    dbo_categories
+
+	annotation PBI_ResultType = Table
+

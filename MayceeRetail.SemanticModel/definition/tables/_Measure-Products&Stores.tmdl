@@ -1,0 +1,88 @@
+table _Measure-Products&Stores
+	lineageTag: c75d076c-d347-4736-acc2-f333a15ef367
+
+	measure 'Cumulative %' = ```
+			
+			VAR S = [Sales]
+			VAR T = CALCULATETABLE(
+			    ADDCOLUMNS(VALUES(products[product_id]), "@s", [Sales]),
+			    ALLSELECTED(products))
+			RETURN DIVIDE(SUMX(FILTER(T, [@s] >= S), [@s]), SUMX(T, [@s]))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fefb0938-e6c9-4710-9230-5b89df8441ad
+
+	measure 'Class A Products' = ```
+			
+			VAR T = ADDCOLUMNS(ALLSELECTED(products[product_id]), "@s", [Sales])
+			VAR Total = SUMX(T, [@s])
+			RETURN
+			    COUNTROWS(FILTER(T,
+			        VAR V = [@s]
+			        RETURN DIVIDE(SUMX(FILTER(T, [@s] >= V), [@s]), Total) <= 0.8))
+			
+			```
+		formatString: 0
+		lineageTag: a828095e-2257-4583-b6d1-d1795df02a21
+
+	measure Products = ```
+			COUNTROWS(products)
+			
+			```
+		formatString: 0
+		lineageTag: 4890deab-75d9-4781-8c8f-bd76f3b78030
+
+	measure 'Sales 2017' = ```
+			CALCULATE([Sales], vw_Date[CalendarYear] = 2017)
+			
+			```
+		formatString: 0
+		lineageTag: 45d8772f-15a5-4335-b510-78c23e479525
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Sales 2019' = ```
+			CALCULATE([Sales], vw_Date[CalendarYear] = 2019)
+			
+			```
+		formatString: 0
+		lineageTag: ffd904ec-104c-4ee4-84e9-dd949dae83f9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Existing Stores' = ```
+			CALCULATE([Sales Change 17-19], stores[Store Group] = "Existing")
+			
+			```
+		lineageTag: 54db6545-3f4d-43e5-a69a-1b21b4e438bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'New Change' = CALCULATE([Sales Change 17-19], stores[Store Group] = "New")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9d8b1cf0-ae21-445f-a5d3-e1605d5ad8c4
+
+	measure 'Fremantle Change' =
+			
+			CALCULATE([Sales Change 17-19], stores[Store] = "Fremantle")
+		lineageTag: 2d162e91-fb33-47a1-908e-5fe202e87961
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: cb67e5f4-be96-4baa-bf65-ecedbc2f8d4c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measure-Products&Stores = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = e5e5e66e9c72480e9fb7a5cb3047a58d
+

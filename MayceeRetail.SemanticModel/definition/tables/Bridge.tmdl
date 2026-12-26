@@ -1,0 +1,29 @@
+table Bridge
+	lineageTag: 58d9979d-0492-4460-a9e8-1b060834481f
+
+	column Step
+		lineageTag: cb1dc47f-06ad-47a0-a5ba-4c8ccf5bb724
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: 78b33c35-da2c-4a4b-a89f-6166ccb62399
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Bridge = calculated
+		mode: import
+		source =
+				DATATABLE("Step", STRING, "Sort", INTEGER,
+				    {{"Orders", 1}, {"Basket Size", 2}, {"Unit Price", 3}})
+
+	annotation PBI_Id = 5d912611e81e489e907af0890b02f922
+

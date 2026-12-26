@@ -1,0 +1,32 @@
+table _Measure-Action
+	lineageTag: 9412bc53-0239-452e-9253-22bfc5dd51ab
+
+	measure 'Margin 2019' = ```
+			CALCULATE([Margin %], vw_Date[CalendarYear] = 2019)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fd428bf9-cc60-431a-8356-762ddc47271e
+
+	measure 'Discount % 2019' = CALCULATE([Discount %], vw_Date[CalendarYear] = 2019)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6750de0e-7d94-4a05-897c-164726082857
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 512b6419-9dbe-41e4-90d4-c38724f3967f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measure-Action = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = c53900c9de5c46bea987ac244743fd33
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,509 @@
+table vw_Sales
+	lineageTag: dffbb1f6-051f-46d1-81b9-946fb30a72ec
+
+	column ItemID
+		dataType: string
+		lineageTag: 53a677d4-54fc-4f6b-adaa-fad6c6747ac9
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionID
+		dataType: string
+		lineageTag: e7ff14d6-6ccb-40de-ad40-5b7d06d5df7c
+		summarizeBy: none
+		sourceColumn: TransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0c04ba0b-9aec-4d05-9f11-1432dad31bfc
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransactionDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 063bdfa8-dfe2-49d5-acab-fca0f1dd70a2
+		summarizeBy: none
+		sourceColumn: TransactionDateTime
+
+		variation Variation
+			isDefault
+			relationship: f5537353-6e3d-47c2-8fa1-c17aceb115b3
+			defaultHierarchy: LocalDateTable_4fdd3284-3f3f-4d4f-a2b6-103ad597e490.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartitionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 70e639ff-87a4-4754-b754-0e8af8141325
+		summarizeBy: none
+		sourceColumn: PartitionDate
+
+		variation Variation
+			isDefault
+			relationship: f401f778-0d93-43a1-bd79-ba0627975206
+			defaultHierarchy: LocalDateTable_a36ea37e-7f2a-4a07-9f4f-99974173daf1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerID
+		dataType: string
+		lineageTag: 0638c7f4-dfc6-4ef5-ba53-0162835a794d
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsGuest
+		dataType: int64
+		formatString: 0
+		lineageTag: 0990e231-941e-4edc-8f7b-54f5f18f1bb1
+		summarizeBy: sum
+		sourceColumn: IsGuest
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoyaltyTier
+		dataType: string
+		lineageTag: 6109d239-8315-421d-bd72-528580106681
+		summarizeBy: none
+		sourceColumn: LoyaltyTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 53ab38de-5212-4613-928e-6f97b0438d25
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeLevel
+		dataType: string
+		lineageTag: 9d35943a-8696-42d9-93da-7f765a83ba06
+		summarizeBy: none
+		sourceColumn: IncomeLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: c70977ba-efc1-4de7-bc22-56071869df69
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: string
+		lineageTag: 177748c1-8fb2-482f-84e5-4e335975d296
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		lineageTag: 49f1f1d9-4e74-48a3-83d1-002029f4f046
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreType
+		dataType: string
+		lineageTag: b3de92d0-856f-4ea9-ba3a-f5b6bb9f63e7
+		summarizeBy: none
+		sourceColumn: StoreType
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCity
+		dataType: string
+		lineageTag: 410c95cb-41d6-4d12-aa1e-f1a78316e2af
+		summarizeBy: none
+		sourceColumn: StoreCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCountry
+		dataType: string
+		lineageTag: 8c25aa85-cbc0-4252-a7f1-b8b396c29a9b
+		summarizeBy: none
+		sourceColumn: StoreCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistrictID
+		dataType: string
+		lineageTag: 514c5df9-9bbb-4e09-bbe1-883a2dbe776d
+		summarizeBy: none
+		sourceColumn: DistrictID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistrictName
+		dataType: string
+		lineageTag: 139e261e-5d9a-46d3-96fa-296a2c4d32ec
+		summarizeBy: none
+		sourceColumn: DistrictName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionID
+		dataType: string
+		lineageTag: 28685d1e-ae7c-43ae-ad46-10e53f95524e
+		summarizeBy: none
+		sourceColumn: RegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: 227bb739-616d-4607-ab49-2bcab493983b
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionCountry
+		dataType: string
+		lineageTag: a6a7f303-8d82-442d-94e8-c23863d5ed6f
+		summarizeBy: none
+		sourceColumn: RegionCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannel
+		dataType: string
+		lineageTag: bfee7202-d4ed-4548-a17d-8450bd7d5b39
+		summarizeBy: none
+		sourceColumn: SalesChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: ad1b8b67-5430-4b7e-9f2f-9f98b140eab3
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occasion
+		dataType: string
+		lineageTag: dd2ea703-e9fb-4c25-bcdd-01eec77390cc
+		summarizeBy: none
+		sourceColumn: Occasion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: 2539ec1a-25fb-496f-80df-5b9dc594ee6d
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 90e75650-c689-4d49-b8be-92de4a80ac01
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 4fdffc21-d885-44ff-aed3-627cc2f76b6a
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: string
+		lineageTag: 5fc17f38-fd88-4484-810d-9319b103e6ff
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: d889870a-315f-4a8f-a409-ea5300303e3e
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandID
+		dataType: string
+		lineageTag: 0707026b-5cc7-4a42-ab18-58c06b4f782b
+		summarizeBy: none
+		sourceColumn: BrandID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandName
+		dataType: string
+		lineageTag: ea152072-0aa8-40bb-b005-dd788c526e4e
+		summarizeBy: none
+		sourceColumn: BrandName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: string
+		lineageTag: e1054e84-c9d6-4fea-b6f1-5aff610beff2
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 1915c738-e07b-4f1c-9f30-8fb896b5a964
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductColor
+		dataType: string
+		lineageTag: 80191f98-5c7a-4fcc-b89b-ccebafc052d0
+		summarizeBy: none
+		sourceColumn: ProductColor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSize
+		dataType: string
+		lineageTag: 867efa55-f53c-474f-802b-b23928a51bbe
+		summarizeBy: none
+		sourceColumn: ProductSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionID
+		dataType: string
+		lineageTag: dfe33909-fb06-49d7-aeb4-b04dbef86f65
+		summarizeBy: none
+		sourceColumn: PromotionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionName
+		dataType: string
+		lineageTag: 664e6989-d29a-4d2f-aaa1-7d2eafd50de4
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionType
+		dataType: string
+		lineageTag: f1fd1fa8-1457-4ad3-adc0-b2527cbd195e
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 20d3c86f-ab94-46ef-9363-1c704ba6c5c7
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 31cae3e0-edc2-407d-af0d-f3ae6bafef24
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitDiscountAmount
+		dataType: double
+		lineageTag: 682cade2-7c30-465d-8e4f-d703bd8ae467
+		summarizeBy: sum
+		sourceColumn: UnitDiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: cebcb189-43cf-4bdb-964a-3c1263d073e4
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossSalesAmount
+		dataType: double
+		lineageTag: 9730175c-f01a-4529-bc0f-6579cb1d2256
+		summarizeBy: sum
+		sourceColumn: GrossSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 1d9409d5-2559-4ba8-a05a-fd538c0c6236
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesAmount
+		dataType: double
+		lineageTag: 569989f3-750b-47aa-b30f-67c065701590
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetRevenueAmount
+		dataType: double
+		lineageTag: 9bbdd3a7-1ed6-446a-82c5-43ca0df5de2e
+		summarizeBy: sum
+		sourceColumn: NetRevenueAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostAmount
+		dataType: double
+		lineageTag: f0dab574-a379-4697-b847-5b03b7f62d96
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfitBeforeReturnsAmount
+		dataType: double
+		lineageTag: 4b47ba60-5e9f-45ad-b10e-e5bcc64b2cc1
+		summarizeBy: sum
+		sourceColumn: GrossProfitBeforeReturnsAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfitAmount
+		dataType: double
+		lineageTag: 6dbe096f-0bcb-4d6a-9de0-f8ec82b861c8
+		summarizeBy: sum
+		sourceColumn: GrossProfitAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfitFullCostRecoverySensitivity
+		dataType: double
+		lineageTag: 4b6d8820-95f5-4238-8be7-b3ce334b0d36
+		summarizeBy: sum
+		sourceColumn: GrossProfitFullCostRecoverySensitivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnedQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bf73ad77-118f-4424-93e0-38d1903d76f9
+		summarizeBy: sum
+		sourceColumn: ReturnedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundAmount
+		dataType: double
+		lineageTag: 3a33af66-9b50-4a15-873e-be06bf7ceaf9
+		summarizeBy: sum
+		sourceColumn: RefundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 89cf9d81-3a3b-41f6-b5f4-d0219e292cef
+		summarizeBy: sum
+		sourceColumn: ReturnCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOverReturnedItem
+		dataType: int64
+		formatString: 0
+		lineageTag: f1d0688a-d3c6-4c75-8e94-4e066ebe35c4
+		summarizeBy: sum
+		sourceColumn: IsOverReturnedItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExcessReturnedQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fb5542c-968d-49af-92a3-5b51e9b7b162
+		summarizeBy: sum
+		sourceColumn: ExcessReturnedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel =
+			SWITCH(vw_Sales[SalesChannel], "in_store", "In Store",
+			          "online", "Online", "click_and_collect", "Click & Collect")
+		lineageTag: 36ca2c83-4410-4470-9e54-7971c48bdab6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_vw_Sales = Source{[Schema="dbo",Item="vw_Sales"]}[Data]
+				in
+				    dbo_vw_Sales
+
+	annotation PBI_ResultType = Table
+

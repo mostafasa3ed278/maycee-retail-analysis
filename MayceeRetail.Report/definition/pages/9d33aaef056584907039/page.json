@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "9d33aaef056584907039",
+  "displayName": "Sales & Profit Drivers",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "62a60632159a40071050",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDEBE6'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d22c9ae95576a8860a2b",
+      "target": "1a3f8bc197ba0bb000eb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d22c9ae95576a8860a2b",
+      "target": "0d597c9ed8e439907a90",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d22c9ae95576a8860a2b",
+      "target": "8035990f5248e841d3b0",
+      "type": "NoFilter"
+    }
+  ]
+}

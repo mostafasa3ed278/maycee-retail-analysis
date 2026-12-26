@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4a44c6f3252195a80d70",
+  "position": {
+    "x": 1557.73266543633,
+    "y": 696.52517795939889,
+    "z": 13006,
+    "height": 359.0614289480622,
+    "width": 337.46374901133669,
+    "tabOrder": 13006
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_CategoryPairs"
+                    }
+                  },
+                  "Property": "CategoryA"
+                }
+              },
+              "queryRef": "vw_CategoryPairs.CategoryA",
+              "nativeQueryRef": "A",
+              "displayName": "A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_CategoryPairs"
+                    }
+                  },
+                  "Property": "CategoryB"
+                }
+              },
+              "queryRef": "vw_CategoryPairs.CategoryB",
+              "nativeQueryRef": "B",
+              "displayName": "B"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_CategoryPairs"
+                    }
+                  },
+                  "Property": "Lift"
+                }
+              },
+              "queryRef": "Sum(vw_CategoryPairs.Lift)",
+              "nativeQueryRef": "Lift"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vw_CategoryPairs"
+                  }
+                },
+                "Property": "Lift"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114.50895647864473D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "vw_CategoryPairs.CategoryB"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126.64255971242527D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "vw_CategoryPairs.CategoryA"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Category Pairs: no lift above 1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c1c2616ee1ace666881c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_CategoryPairs"
+              }
+            },
+            "Property": "CategoryA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ff8bffea70320b1d0603",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_CategoryPairs"
+              }
+            },
+            "Property": "CategoryB"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d3a4e6b413274bb040e5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_CategoryPairs"
+              }
+            },
+            "Property": "Lift"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

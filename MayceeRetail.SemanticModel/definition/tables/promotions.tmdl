@@ -1,0 +1,115 @@
+table promotions
+	lineageTag: e1559868-68d3-49af-bf20-abee524b6d29
+
+	column promotion_id
+		dataType: string
+		lineageTag: f3f67862-9296-48c4-8e81-23a8226f6ce9
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 69e43901-86da-4807-b9d4-51e9e1677c7d
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: debd6577-4c8e-4552-a5ef-eb121a0fee06
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: 70bb6002-e785-4f87-b507-7be1b8513ec9
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column applies_to
+		dataType: string
+		lineageTag: 277089a9-8109-4c36-a98d-f23f8234a61c
+		summarizeBy: none
+		sourceColumn: applies_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column applies_to_value
+		dataType: string
+		lineageTag: 094eebb5-a200-4ae2-914e-ae683793eb36
+		summarizeBy: none
+		sourceColumn: applies_to_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 64fb2d09-f2d0-4bfa-8f01-8fa9a77a1a73
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: ab985c6c-a325-4d6c-bde7-2d847e44d4b8
+			defaultHierarchy: LocalDateTable_4e25c017-1bd0-4bda-9139-3e0a1f53820f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 651d8add-be2e-48a0-98da-a23838edf014
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 1ba17468-f67b-434b-9d46-6a73fd3ddf04
+			defaultHierarchy: LocalDateTable_7bc5787a-fb30-4289-8b3b-c6168c7e4711.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column description
+		dataType: string
+		lineageTag: 2ccc6f70-a4d8-471f-9548-84740f027243
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campaign =
+			
+			VAR p = SEARCH(" — ", promotions[name], 1, 0)
+			RETURN
+			    IF(CONTAINSSTRING(promotions[name], "store special"), "Store Special",
+			        IF(p > 0, LEFT(promotions[name], p - 1), promotions[name]))
+		lineageTag: 5f7743b4-e431-4858-90b2-86ec3e45adf2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition promotions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "MayceeRetail"),
+				    dbo_promotions = Source{[Schema="dbo",Item="promotions"]}[Data]
+				in
+				    dbo_promotions
+
+	annotation PBI_ResultType = Table
+

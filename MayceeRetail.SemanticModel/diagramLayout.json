@@ -1,0 +1,262 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1705.924832369217,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1615.1055600264081,
+            "y": 0
+          },
+          "nodeIndex": "brands",
+          "nodeLineageTag": "2d216148-5f23-43ab-8821-f3ced9fda8e2",
+          "size": {
+            "height": 165.903539439344,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 428,
+            "y": 0
+          },
+          "nodeIndex": "categories",
+          "nodeLineageTag": "354f8d61-d285-4614-822e-13a398418e10",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 576.26105291091562,
+            "y": 884.5
+          },
+          "nodeIndex": "customers",
+          "nodeLineageTag": "20360090-ee6f-4384-8748-012b6bbb4c67",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 679.07754047234175,
+            "y": 0
+          },
+          "nodeIndex": "products",
+          "nodeLineageTag": "7503ffb3-e9bf-44fb-9295-7b2ef1def649",
+          "size": {
+            "height": 405,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1705.924832369217,
+            "y": 249.5
+          },
+          "nodeIndex": "promotions",
+          "nodeLineageTag": "e1559868-68d3-49af-bf20-abee524b6d29",
+          "size": {
+            "height": 350.3484191189691,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1793.4561482193956,
+            "y": 848.71125926873424
+          },
+          "nodeIndex": "stores",
+          "nodeLineageTag": "a4b48044-fe6c-4ae5-ba2e-d9741be40de0",
+          "size": {
+            "height": 307.75195855831311,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 158,
+            "y": 156.34827877516545
+          },
+          "nodeIndex": "vw_Date",
+          "nodeLineageTag": "d25667a8-974b-4f3b-a293-171573fb8fbf",
+          "size": {
+            "height": 522.88381351240912,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1030.5413553145224,
+            "y": 222.00249269782563
+          },
+          "nodeIndex": "vw_Returns",
+          "nodeLineageTag": "c81ecacc-dbfa-4216-a7a9-3e70fc03d5ad",
+          "size": {
+            "height": 667.0235026997575,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1322.5920170435172,
+            "y": 10
+          },
+          "nodeIndex": "vw_Sales",
+          "nodeLineageTag": "dffbb1f6-051f-46d1-81b9-946fb30a72ec",
+          "size": {
+            "height": 1000,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 285.38104886106174,
+            "y": 809.35124990033341
+          },
+          "nodeIndex": "vw_CustomerRFM",
+          "nodeLineageTag": "c89bc25b-54bf-4313-b8f0-5281e161c338",
+          "size": {
+            "height": 375,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1919.4561482193956,
+            "y": 553.740798734716
+          },
+          "nodeIndex": "_Measures-Overview",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2045.4561482193958,
+            "y": 505.740798734716
+          },
+          "nodeIndex": "_Measures-Sales&Profit Drivers",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2171.4561482193958,
+            "y": 505.740798734716
+          },
+          "nodeIndex": "Bridge",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 858.67884008599094
+          },
+          "nodeIndex": "vw_Cohort",
+          "nodeLineageTag": "3584652e-5bfb-442e-8bb6-5bb47b4fae24",
+          "size": {
+            "height": 257.39104270729558,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2455.4561482193958,
+            "y": 492.25
+          },
+          "nodeIndex": "_Measures-Customers",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2739.4561482193958,
+            "y": 504.25
+          },
+          "nodeIndex": "vw_CategoryPairs",
+          "nodeLineageTag": "750d42a0-421e-4238-bdd2-0e45ba922289",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3023.4561482193958,
+            "y": 492.25
+          },
+          "nodeIndex": "_Measure-Products&Stores",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3307.4561482193958,
+            "y": 492.25
+          },
+          "nodeIndex": "Actions",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3591.4561482193958,
+            "y": 492.25
+          },
+          "nodeIndex": "_Measure-Action",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 44.230911415480783,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,74 @@
+table _Measures-Customers
+	lineageTag: eb5a5432-d898-4e25-a203-4b07ea3166c9
+
+	measure Customers = COUNTROWS(vw_CustomerRFM)
+		formatString: 0
+		lineageTag: 4cb218c1-6779-4539-b482-359823f9b3c2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'At Risk Customers' =
+			
+			CALCULATE([Customers], vw_CustomerRFM[Segment] IN {"At Risk", "Can't Lose"})
+		formatString: 0
+		lineageTag: 94ea180b-3833-4417-b319-8d9d95ea597f
+
+	measure 'At Risk %' = DIVIDE([At Risk Customers], [Customers])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1b2e3195-f2c8-4344-9984-1bb452c98df4
+
+	measure Champions = ```
+			
+			CALCULATE([Customers], vw_CustomerRFM[Segment] = "Champions")
+			
+			```
+		formatString: 0
+		lineageTag: cf5f7208-2f39-4c5e-ab4a-c56ecec83e25
+
+	measure 'Revenue 12M' = SUM(vw_CustomerRFM[Revenue12M])
+		lineageTag: 5ceed372-0dc7-406c-85e6-0f3bc0e2b290
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'At Risk Revenue 12M' = ```
+			
+			CALCULATE([Revenue 12M], vw_CustomerRFM[Segment] IN {"At Risk", "Can't Lose"})
+			
+			```
+		lineageTag: 1f40fb5a-8d5c-4921-8a85-404cae2cecac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Retention %' =
+			
+			VAR N = SELECTEDVALUE(vw_Cohort[MonthNo])
+			VAR Observed =
+			    FILTER(
+			        CALCULATETABLE(VALUES(vw_Cohort[CohortMonth]), REMOVEFILTERS(vw_Cohort[MonthNo])),
+			        EDATE(vw_Cohort[CohortMonth], N) <= DATE(2019, 12, 1)
+			    )
+			VAR Active =
+			    CALCULATE(DISTINCTCOUNT(vw_Cohort[CustomerID]), KEEPFILTERS(Observed))
+			VAR Total =
+			    CALCULATE(DISTINCTCOUNT(vw_Cohort[CustomerID]),
+			        REMOVEFILTERS(vw_Cohort[MonthNo]), KEEPFILTERS(Observed))
+			RETURN DIVIDE(Active, Total)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 204b1b63-9c86-489d-b3bc-c92b9e057f48
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: c58e01de-a143-42ee-a257-2d13e10283d5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures-Customers = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 776c2cb7e6a8475fa8bb11c123e4d5a9
+
