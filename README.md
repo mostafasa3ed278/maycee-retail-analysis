@@ -4,11 +4,15 @@ SQL Server and Power BI analysis of a synthetic Australian retail
 dataset (2017-2019).
 
 ## Dashboard
-![Executive Overview](images/overview.png)
-![Sales and Profit Drivers](images/drivers.png)
-![Customers](images/customers.png)
-![Products and Stores](images/products.png)
-![Actions](images/actions.png)
+![Executive Overview](images/overview.jpg)
+
+![Sales and Profit Drivers](images/drivers.jpg)
+
+![Customers](images/customers.jpg)
+
+![Products and Stores](images/products.jpg)
+
+![Actions](images/actions.jpg)
 
 ## Business questions
 1. What is driving changes in revenue and profit?
