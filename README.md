@@ -25,7 +25,7 @@ dataset (2017-2019).
 The data is synthetic and does not describe a real company.
 
 ## Tools
-SQL Server (T-SQL), Power BI (DAX), VS Code.
+SQL Server (MSSQL), Power BI (DAX), VS Code.
 
 ## Process
 1. Data quality checks: keys, duplicates, missing values, totals.
